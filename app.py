@@ -53,54 +53,7 @@ if st.sidebar.button("Logout"):
     st.session_state.logged = False
     st.session_state.user = ""
     st.rerun()
-
-# ---------------- Appearance / Background ----------------
-st.sidebar.markdown("---")
-st.sidebar.markdown("### Appearance")
-bg_file = st.sidebar.file_uploader("Upload background image (PNG/JPG)", type=["png", "jpg", "jpeg"]) 
-
-
-def _set_background_from_bytes(image_bytes, image_type="png"):
-    try:
-        b64 = base64.b64encode(image_bytes).decode()
-        st.markdown(
-            f"""
-            <style>
-            .stApp {{
-                background-image: url("data:image/{image_type};base64,{b64}");
-                background-size: cover;
-                background-position: center;
-                background-attachment: fixed;
-            }}
-            </style>
-            """,
-            unsafe_allow_html=True,
-        )
-    except Exception:
-        pass
-
-# default cybersecurity-themed image (royalty-free source)
-# default_bg_url = "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=1600&q=80"
-# if bg_file is not None:
-#     try:
-#         _set_background_from_bytes(bg_file.read(), image_type=bg_file.type.split('/')[-1] if hasattr(bg_file, 'type') else 'png')
-#     except Exception:
-#         pass
-# elif use_default_bg:
-#     st.markdown(
-#         f"""
-#         <style>
-#         .stApp {{
-#             background-image: url('{default_bg_url}');
-#             background-size: cover;
-#             background-position: center;
-#             background-attachment: fixed;
-#         }}
-#         </style>
-#         """,
-#         unsafe_allow_html=True,
-#     )
-
+#----------------- DATA AND CONTROLS-------------
 st.sidebar.markdown("---")
 st.sidebar.markdown("### Data & Controls")
 # Allow user to increase Streamlit's server upload limit (MB). Default 1024 MB = 1 GB
